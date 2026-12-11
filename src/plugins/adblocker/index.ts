@@ -1,19 +1,16 @@
-import { contextBridge, webFrame } from 'electron';
+import { type BrowserWindow, contextBridge, webFrame } from 'electron';
 
-import { blockers } from './types';
+import { t } from '@/i18n';
 import { createPlugin } from '@/utils';
+
+import { loadAdSpeedup } from './adSpeedup';
 import {
   isBlockerEnabled,
   loadAdBlockerEngine,
   unloadAdBlockerEngine,
 } from './blocker';
-
 import { inject, isInjected } from './injectors/inject';
-import { loadAdSpeedup } from './adSpeedup';
-
-import { t } from '@/i18n';
-
-import type { BrowserWindow } from 'electron';
+import { blockers } from './types';
 
 interface AdblockerConfig {
   /**

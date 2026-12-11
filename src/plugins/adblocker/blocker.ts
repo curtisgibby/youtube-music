@@ -1,6 +1,6 @@
 // Used for caching
-import path from 'node:path';
 import fs, { promises } from 'node:fs';
+import path from 'node:path';
 
 import { ElectronBlocker } from '@ghostery/adblocker-electron';
 import { app, net } from 'electron';
@@ -24,7 +24,7 @@ const SOURCES = [
 let blocker: ElectronBlocker | undefined;
 
 export const loadAdBlockerEngine = async (
-  session: Electron.Session | undefined = undefined,
+  session?: Electron.Session,
   cache: boolean = true,
   additionalBlockLists: string[] = [],
   disableDefaultLists: boolean | unknown[] = false,
